@@ -29,12 +29,12 @@
       "metadata": {},
       "versions": [
         {
-          "version": "0.2.5",
-          "publishTimestamp": 1794062569,
+          "version": "0.2.6",
+          "publishTimestamp": 1798641404,
           "source": {
             "type": "git",
             "url": "https://github.com/AlLHHH/dsh-perf-boost",
-            "commit": "afeeed4f3b45579b393c7cfef40d6dd021f58b2b"
+            "commit": "7f5a33c29ec2f92a601afc851611e257b09c3ba6"
           },
           "engines": {
             "dsh": ">=0.2.0-0"
