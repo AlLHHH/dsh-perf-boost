@@ -25,11 +25,13 @@ jobs:
         run: |
           node --check lib/index.js
           node --check lib/client.js
+          node --check lib/host/warmup.js
           node --check scripts/build-index.mjs
           node --check scripts/check-index.mjs
+          node --check scripts/smoke-client.mjs
 
       - name: 单元测试
-        run: node --test test/index.test.mjs
+        run: node --test
 
       - name: 客户端冒烟测试
         run: node scripts/smoke-client.mjs

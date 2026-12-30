@@ -1,6 +1,6 @@
 # 参与
 
-改动范围很小：`lib/client.js`（渲染进程，设置页与优化逻辑）、`lib/index.js`（宿主侧，只有一条版本检查路由）。
+改动范围很小：`lib/client.js`（渲染进程，设置页与优化逻辑）、`lib/index.js`（宿主侧，只有一条版本检查路由）、`lib/host/warmup.js`（大会话预热，纯文件读预热，不碰会话数据）。
 
 ## 本地跑
 
@@ -8,9 +8,8 @@
 git clone <repo>
 cd dsh-perf-boost
 
-node --check lib\index.js
-node --check lib\client.js
-node --test test\index.test.mjs
+npm test          # node --test，自动发现 test/ 下所有 *.test.mjs
+npm run smoke     # 客户端冒烟：假 DOM 里真跑一遍扫描调度与回收逻辑
 
 # 装进本机 profile 试
 pwsh -File scripts\sync.ps1 -Install

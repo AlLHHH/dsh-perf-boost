@@ -4,6 +4,21 @@
 
 ## 更新详情
 
+### 0.2.6
+
+- 修复了长对话省渲染下展开「已调用工具」卡片持续空白的问题（Issue #3）：移除嵌套 `.dpb-cv pre` 的 `content-visibility: auto` 与 `overflow-anchor: none` 规则。
+- 修复了加载历史并停止滚动后列表每 2.5 秒上漂的问题（Issue #2）：占位高度 `--dpb-cis` 改为首次挂载时计算一次并锁定，过滤极端异常子项高度（仅采样 24–1200px）。
+- 修复了切换长会话后停在最新消息上方的问题（Issue #4）：末尾豁免从 4 条放宽到 10 条，并恢复原生滚动锚定。
+- 修复了设置页开关圆点变圆角方形的问题（Issue #5）：`.dpb-sw` 与 `.dpb-knob` 补 `corner-shape: round`，补 `aria-checked`，配色对齐宿主 `--dsw-alias-*` 主题变量。
+- 修复了关闭「帧率角标」后 rAF 循环仍在后台运行的问题：关闭时真正 `cancelAnimationFrame` 并重置标记。
+- 新增了「跳过同值属性写」开关（默认开，吸收并收窄 PR #6）：仅跳过已存在且值严格相同的 `setAttribute` 与 `input.name` / `input.type` 写入（`type` 忽略大小写，首次赋值不拦截），卸载时校验函数引用再还原。
+- 新增了按浏览器语言自动切换中英文设置界面（吸收 PR #1），补齐 `README.en.md`。
+- 优化了宿主与客户端稳定性：巡检容器存活时跳过每 2.5s 全树重搜、补齐 `ctx.on('dispose')` 卸载清理、统一优先读取 `process.env.DSH_HOME`、修复启动异步读盘覆盖用户预热开关的竞态、`warmOne` 读块循环响应 `stop()`、后台回收跳过 `srcObject` 并记住 `currentTime` 且仅在视口附近重载。
+- 大会话预热默认值收紧：`delayMs` 15s→**60s**、`maxBytes` 400MB→**96MB**、`maxSessions` 10→**4**、`pauseMs` 40ms→**120ms**、`maxWarmMs` 180s→**90s**、`minBytes` 8MB→**16MB**。实测本机 `fast_report` 首请求要 25.6 秒，预热原来在启动后 15 秒就开跑，正好压在首屏上，400MB / 3 分钟的磁盘读把启动期拖得更慢。现在推迟到 60 秒，量也砍掉七成，需要预热时仍可 `config` 覆盖回旧值。
+- 修复了「正在生成回答」的判定：不再写死 CSS Module 生成的哈希类名（旧版是 `.EvIC1a_running`），改成按 `running` 子串匹配并缓存 300ms。
+- 补了大会话预热与客户端冒烟单测：参数兜底、`dispose` / `stop()` 中途停止、`DSH_HOME` 生效、CSS 规则与 `--dpb-cis` 锁定、`sameValueGuard` 同值跳过/异值放行/首次写放行、帧率角标停止。
+- 加了 `npm test` / `npm run smoke` 快捷命令；CI 补上 `lib/host/warmup.js` 与 `scripts/smoke-client.mjs` 的语法检查，单测改成自动发现 `test/` 下所有 `*.test.mjs`。
+
 ### 0.2.5
 
 0.2.4 这个号在 npm 上卡在发布审批里没用掉，功能就是下面这些。
